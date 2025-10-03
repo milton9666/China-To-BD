@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>China To BD - Import Products from China to Bangladesh</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #25D366, #128C7E);
+            --secondary-gradient: linear-gradient(135deg, #4ecdc4, #44a08d);
+            --dark-gradient: linear-gradient(135deg, #2c3e50, #1a1a2e);
+            --accent-gradient: linear-gradient(135deg, #f39c12, #e67e22);
+            --light-gradient: linear-gradient(135deg, #ecf0f1, #bdc3c7);
+            --card-gradient: linear-gradient(135deg, #ffffff, #f8f9fa);
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: var(--dark-gradient);
+            color: white;
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #44a08d, #ff6b6b);
+            background-size: 400% 400%;
+            animation: gradientShift 3s ease infinite;
+            z-index: -1;
+            border-radius: 15px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .logo i {
+            color: white;
+            font-size: 2rem;
+            z-index: 2;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 25px;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(26, 26, 46, 0.85), rgba(44, 62, 80, 0.9)), url('https://placehold.co/1200x600/4ecdc4/ffffff?text=Chinese+Products') center/cover;
+            color: white;
+            text-align: center;
+            padding: 5rem 0;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #44a08d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-gradient);
+            color: white;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.15rem;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-secondary {
+            background: var(--secondary-gradient);
+            box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 8px 25px rgba(78, 205, 196, 0.6);
+        }
+
+        .btn-facebook {
+            background: linear-gradient(135deg, #4267B2, #365899);
+            box-shadow: 0 6px 20px rgba(66, 103, 178, 0.4);
+        }
+
+        .btn-facebook:hover {
+            box-shadow: 0 8px 25px rgba(66, 103, 178, 0.6);
+        }
+
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            color: var(--dark);
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #2c3e50, #44a08d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .feature-card {
+            background: var(--card-gradient);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--accent-gradient);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-card i {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1.2rem;
+            color: var(--dark);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .platforms {
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            margin: 2.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .platform {
+            text-align: center;
+            padding: 1.2rem;
+            min-width: 100px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .platform:hover {
+            transform: translateY(-5px);
+            border-color: #25D366;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .platform img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            margin-bottom: 0.8rem;
+            border-radius: 12px;
+            padding: 8px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .platform h4 {
+            color: var(--dark);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .contact-buttons {
+            background: var(--card-gradient);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            max-width: 800px;
+            margin: 0 auto;
+            border: 1px solid rgba(255,255,255,0.7);
+            text-align: center;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .facebook-iframe {
+            background: var(--card-gradient);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            margin-top: 3.5rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 2.5rem;
+            padding: 2.5rem;
+            background: var(--card-gradient);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .contact-info p {
+            margin: 0.8rem 0;
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        .contact-info i {
+            color: #25D366;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .whatsapp-numbers {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .whatsapp-link {
+            color: #25D366;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-link:hover {
+            color: #128C7E;
+            transform: translateX(5px);
+        }
+
+        footer {
+            background: var(--dark-gradient);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+            opacity: 0.8;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            
+            nav ul {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .features {
+                gap: 1.8rem;
+            }
+            
+            .feature-card {
+                padding: 1.8rem;
+            }
+            
+            .platforms {
+                gap: 1.2rem;
+            }
+            
+            .platform {
+                min-width: 80px;
+                padding: 0.8rem;
+            }
+            
+            .platform img {
+                width: 55px;
+                height: 55px;
+            }
+            
+            .whatsapp-numbers {
+                gap: 8px;
+            }
+            
+            .logo {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .logo i {
+                font-size: 1.6rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <div class="logo">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <div class="logo-text">China To BD</div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Import Products from China to Bangladesh</h1>
+                <p>Seamless sourcing from China's top marketplaces. Get competitive quotes and reliable shipping to Bangladesh.</p>
+                <a href="#contact" class="btn">Contact Us Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-globe-asia"></i>
+                    <h3>Product Sourcing</h3>
+                    <p>We source products from China's top marketplaces including 1688.com, Alibaba, Taobao, JD.com, Pinduoduo and more.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Shipping & Logistics</h3>
+                    <p>Reliable shipping from China to Bangladesh with tracking and customs clearance.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>Customer Support</h3>
+                    <p>Dedicated support in Bengali and English to assist you throughout the process.</p>
+                </div>
+            </div>
+
+            <!-- Supported Platforms -->
+            <h3 style="text-align: center; margin-bottom: 2rem; color: var(--dark); font-size: 1.8rem; font-weight: 700;">Supported Chinese Platforms</h3>
+            <div class="platforms">
+                <div class="platform">
+                    <img src="https://placehold.co/70x70/3498db/ffffff?text=1688" alt="1688.com">
+                    <h4>1688.com</h4>
+                </div>
+                <div class="platform">
+                    <img src="https://placehold.co/70x70/e74c3c/ffffff?text=Alibaba" alt="Alibaba">
+                    <h4>Alibaba</h4>
+                </div>
+                <div class="platform">
+                    <img src="https://placehold.co/70x70/f39c12/ffffff?text=Taobao" alt="Taobao">
+                    <h4>Taobao</h4>
+                </div>
+                <div class="platform">
+                    <img src="https://placehold.co/70x70/2ecc71/ffffff?text=JD" alt="JD.com">
+                    <h4>JD.com</h4>
+                </div>
+                <div class="platform">
+                    <img src="https://placehold.co/70x70/9b59b6/ffffff?text=Pin" alt="Pinduoduo">
+                    <h4>Pinduoduo</h4>
+                </div>
+                <div class="platform">
+                    <img src="https://placehold.co/70x70/1abc9c/ffffff?text=Tmall" alt="Tmall">
+                    <h4>Tmall</h4>
+                </div>
+                <div class="platform">
+                    <img src="https://placehold.co/70x70/e67e22/ffffff?text=Others" alt="Others">
+                    <h4>Others</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Buttons Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <div class="contact-buttons">
+                <p>Get in touch with us through WhatsApp or Facebook for immediate assistance with your product sourcing needs.</p>
+                <div class="button-group">
+                    <a href="https://wa.me/8801734449666" target="_blank" class="btn">
+                        <i class="fab fa-whatsapp"></i> WhatsApp (BD)
+                    </a>
+                    <a href="https://wa.me/8617513257179" target="_blank" class="btn">
+                        <i class="fab fa-whatsapp"></i> WhatsApp (China)
+                    </a>
+                    <a href="https://www.facebook.com/cntobd" target="_blank" class="btn btn-facebook">
+                        <i class="fab fa-facebook-f"></i> Facebook Page
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="section">
+        <div class="container">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p><i class="fas fa-envelope"></i> Email: chinatobdonline@gmail.com</p>
+                
+                <div class="whatsapp-numbers">
+                    <a href="https://wa.me/8801734449666" target="_blank" class="whatsapp-link">
+                        <i class="fab fa-whatsapp"></i> +8801734449666 (Bangladesh)
+                    </a>
+                    <a href="https://wa.me/8617513257179" target="_blank" class="whatsapp-link">
+                        <i class="fab fa-whatsapp"></i> +8617513257179 (China)
+                    </a>
+                </div>
+                
+                <p style="margin-top: 20px;">
+                    <i class="fab fa-facebook"></i> Facebook: 
+                    <a href="https://www.facebook.com/cntobd" target="_blank" style="color: #4267B2; text-decoration: none; font-weight: 600;">
+                        facebook.com/cntobd
+                    </a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 China To BD. All rights reserved.</p>
+            <p>Importing products from China to Bangladesh made easy!</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
